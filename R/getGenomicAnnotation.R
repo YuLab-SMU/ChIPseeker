@@ -242,12 +242,12 @@ getGenomicAnnotation <- function(peaks,
         nearby <- features[idx[matched]]
         dd2[matched] <- ifelse(strand(nearby) == "+",
                               start(peaks)[matched] - end(nearby),
-                              end(peaks)[matched] - start(nearby))
+                              start(nearby) - end(peaks)[matched])
     } else if (length(peaks)) {
         ## Without a strand restriction, look to the left for positive-strand
         ## genes and to the right for negative-strand genes.
         positive <- features[strand(features) == "+"]
-        negative <- features[strand(features) != "+"]
+        negative <- features[strand(features) == "-"]
         unstranded <- unstrand(peaks)
         left <- follow(unstranded, unstrand(positive))
         right <- precede(unstranded, unstrand(negative))

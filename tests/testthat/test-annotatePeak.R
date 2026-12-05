@@ -283,7 +283,8 @@ test_that("unstranded annotation identifies downstream peaks on both strands", {
         list(.ChIPseekerEnv = function(...) NULL, getGene = function(TxDb, by) TxDb),
         parent = environment(annotation)
     )
-    withr::local_options(list(ChIPseeker.downstreamDistance = 5000))
+    old_options <- options(ChIPseeker.downstreamDistance = 5000)
+    on.exit(options(old_options), add = TRUE)
 
     result <- annotation(peaks, rep(0, length(peaks)), TxDb = features,
                          level = "gene", genomicAnnotationPriority = "Intergenic")
