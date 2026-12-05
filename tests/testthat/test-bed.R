@@ -9,3 +9,9 @@ test_that("parse bed file", {
     }
 })
 
+
+test_that("readPeakFile preserves MACS XLS coordinate starts", {
+    path <- tempfile(fileext=".xls")
+    writeLines(c("chr\tstart\tend", "chr1\t8\t10"), path)
+    expect_identical(readPeakFile(path, as="data.frame")$start, 8L)
+})

@@ -108,8 +108,9 @@ peak2DF <- function(peakfile, header, ...) {
     ## For example, the first 100 bases of a chromosome are defined as chromStart=0, chromEnd=100,
     ## and span the bases numbered 0-99.
     ## so chromEnd, peak.df[,3], is not needed to +1
-    filename <- sub("[?#].*$", "", peakfile)
-    if (!grepl("\\.xls(\\.gz)?$", filename, ignore.case=TRUE))
+    is_macs <- is.character(peakfile) && length(peakfile) == 1L &&
+        grepl("\\.xls(\\.gz)?$", sub("[?#].*$", "", peakfile), ignore.case=TRUE)
+    if (!is_macs)
         peak.df[,2] <- peak.df[,2] + 1
     return(peak.df)
 }
