@@ -233,36 +233,27 @@ getGenomicAnnotation <- function(peaks,
 
     features <- getGene(TxDb, by=level)
 
-    ## nearest from gene end
-    ## `follow()` returns a SortedByQueryHits object instead of indices when the
-    ## query is empty, which happens when all peaks were dropped before (e.g.
-    ## because no seqlevel of the peaks matches TxDb). Such an object is not a
-    ## valid row subscript and used to fail with "Error: invalid subscript"
-    ## (issue #238)
-    if (length(peaks) == 0) {
-        idx <- integer(0)
-    } else if (sameStrand) {
+    ## Nearest distance to the 3' end of a feature upstream of the peak.
+    ## follow()/precede() require a nonempty query to return integer indices.
+    dd2 <- numeric(length(peaks))
+    if (length(peaks) && sameStrand) {
         idx <- follow(peaks, features)
-    } else {
-        idx <- follow(peaks, unstrand(features))
-    }
-
-    na.idx <- which(is.na(idx))
-    if (length(na.idx)) {
-        idx <- idx[-na.idx]
-        peaks <- peaks[-na.idx]
-    }
-
-    peF <- features[idx]
-    dd <- ifelse(strand(peF) == "+",
-		 start(peaks) - end(peF),
-		 end(peaks) - start(peF))
-
-    if (length(na.idx)) {
-        dd2 <- numeric(length(idx) + length(na.idx))
-        dd2[-na.idx] <- dd
-    } else {
-        dd2 <- dd
+        matched <- !is.na(idx)
+        nearby <- features[idx[matched]]
+        dd2[matched] <- ifelse(strand(nearby) == "+",
+                              start(peaks)[matched] - end(nearby),
+                              start(nearby) - end(peaks)[matched])
+    } else if (length(peaks)) {
+        ## Without a strand restriction, look to the left for positive-strand
+        ## genes and to the right for negative-strand genes.
+        positive <- features[strand(features) == "+"]
+        negative <- features[strand(features) == "-"]
+        unstranded <- unstrand(peaks)
+        left <- follow(unstranded, unstrand(positive))
+        right <- precede(unstranded, unstrand(negative))
+        dd2 <- pmin(start(peaks) - end(positive)[left],
+                    start(negative)[right] - end(peaks), na.rm=TRUE)
+        dd2[is.na(dd2)] <- 0
     }
 
     dsd <- getOption("ChIPseeker.downstreamDistance")

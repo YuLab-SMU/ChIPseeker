@@ -271,3 +271,23 @@ test_that("transcript-level annotation is self-consistent for many peaks", {
     expect_true(any(promoter))
     expect_true(all(abs(df$distanceToTSS[promoter]) <= 3000))
 })
+
+test_that("unstranded annotation identifies downstream peaks on both strands", {
+    features <- GRanges(c("chrMinus", "chrMinus", "chrPlus"),
+                        IRanges(c(1000, 10000, 10000), c(2000, 11000, 11000)),
+                        strand = c("-", "-", "+"))
+    peaks <- GRanges(c("chrMinus", "chrMinus", "chrPlus", "chrPlus"),
+                     IRanges(c(9800, 11100, 11100, 9800), c(9900, 11200, 11200, 9900)))
+    annotation <- ChIPseeker:::getGenomicAnnotation
+    environment(annotation) <- list2env(
+        list(.ChIPseekerEnv = function(...) NULL, getGene = function(TxDb, by) TxDb),
+        parent = environment(annotation)
+    )
+    old_options <- options(ChIPseeker.downstreamDistance = 5000)
+    on.exit(options(old_options), add = TRUE)
+
+    result <- annotation(peaks, rep(0, length(peaks)), TxDb = features,
+                         level = "gene", genomicAnnotationPriority = "Intergenic")
+    expect_equal(result$annotation, c("Downstream (<1kb)", "Distal Intergenic",
+                                      "Downstream (<1kb)", "Distal Intergenic"))
+})
