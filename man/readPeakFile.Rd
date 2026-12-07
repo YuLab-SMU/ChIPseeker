@@ -58,6 +58,7 @@ The function performs the following steps:
   \item Converts BED coordinates from 0-based to 1-based by adding 1 to the
         start position (BED end position is already exclusive, so no adjustment
         needed)
+  \item Preserves MACS XLS (.xls or .xls.gz) coordinates, which are already 1-based
   \item Converts to the requested output format (GRanges or data.frame)
   \item Preserves all additional columns beyond the first three (chromosome,
         start, end) as metadata columns in GRanges or as additional columns in
