@@ -571,6 +571,9 @@ getTagMatrix.internal <- function(peak,
   if (! is(windows, "GRanges")) {
     stop("windows should be a GRanges object...")
   }
+  if (!length(windows)) {
+    stop("No windows were supplied for the tag matrix.", call. = FALSE)
+  }
   if (length(unique(width(windows))) != 1) {
     stop("width of windows should be equal...")
   }
@@ -633,6 +636,12 @@ getTagMatrix.internal <- function(peak,
                                end=cov.len))
   windows <- subsetByOverlaps(windows, cov.width,
                               type="within", ignore.strand=FALSE)
+  if (!length(windows)) {
+    stop(
+      "No windows are within the available peak coverage. Check chromosome names and window coordinates.",
+      call. = FALSE
+    )
+  }
 
   chr.idx <- intersect(names(peak.cov),
                        unique(as.character(seqnames(windows))))

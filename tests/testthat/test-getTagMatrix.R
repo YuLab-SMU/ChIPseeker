@@ -364,3 +364,22 @@ test_that("plotPeakProf2 works with a sub-1kb flank extension", {
   expect_equal(x$get_labels(),
                c("-500bp", "TSS", "25%", "50%", "75%", "TTS", "500bp"))
 })
+
+test_that("unbinned tag matrices report unusable windows", {
+    peak <- GRanges("chr1", IRanges(c(1, 8), c(5, 10)))
+    windows <- GRanges("chr1", IRanges(c(1, 7), c(4, 10)))
+    mismatched <- GRanges("1", IRanges(c(1, 7), c(4, 10)))
+
+    expect_error(
+        suppressWarnings(ChIPseeker:::getTagMatrix.internal(peak, windows = mismatched)),
+        "Check chromosome names"
+    )
+    expect_error(
+        ChIPseeker:::getTagMatrix.internal(peak, windows = windows[0]),
+        "No windows"
+    )
+    expect_equal(
+        unname(ChIPseeker:::getTagMatrix.internal(peak, windows = windows)),
+        rbind(c(1, 1, 1, 1), c(0, 1, 1, 1))
+    )
+})
