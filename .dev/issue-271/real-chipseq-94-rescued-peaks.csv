@@ -1,0 +1,95 @@
+"dataset","seqnames","start","end","before_annotation","before_geneId","before_SYMBOL","before_distanceToTSS","after_annotation","after_geneId","after_SYMBOL","after_distanceToTSS"
+"ARmo_0M","chr1",144323048,144323142,"Intron (uc010oxn.2/728841, intron 15 of 18)","100288142","NBPF20",176237,"Intron (uc010oxn.2/728841, intron 15 of 18)","728841","NBPF8",176237
+"ARmo_0M","chr9",42735029,42735112,"Distal Intergenic","441432","AQP7P3",-123040,"Distal Intergenic","100036519",NA,17795
+"ARmo_0M","chr1",396230,396322,"Distal Intergenic","729737","LOC729737",-255664,"Distal Intergenic","729759","OR4F29",28571
+"ARmo_0M","chr1",426313,426406,"Distal Intergenic","729737","LOC729737",-285747,"Distal Intergenic","729759","OR4F29",58654
+"ARmo_0M","chr1",538687,538768,"Distal Intergenic","100288069","LOC100288069",175300,"Distal Intergenic","729759","OR4F29",83266
+"ARmo_0M","chr1",144695652,144695703,"Intron (uc010oxn.2/728841, intron 15 of 18)","767846","PFN1P2",-82925,"Intron (uc010oxn.2/728841, intron 15 of 18)","728841","NBPF8",548841
+"ARmo_0M","chr1",148357925,148358005,"Distal Intergenic","25832","NBPF14",-10996,"Distal Intergenic","728841","NBPF8",-10996
+"ARmo_0M","chr1",149550222,149550294,"Distal Intergenic","57234","LINC00869",-25968,"Promoter (2-3kb)","653505","PPIAL4A",-2709
+"ARmo_0M","chr10",48222275,48222354,"Intron (uc001jet.3/642517, intron 12 of 15)","1517","CTSLP2",66332,"Intron (uc001jet.3/642517, intron 12 of 15)","642517","AGAP9",36396
+"ARmo_0M","chr14",19912242,19912307,"Exon (uc001vvu.3/uc001vvu.3, exon 1 of 1)","641455","POTEM",107965,"Exon (uc001vvu.3/uc001vvu.3, exon 1 of 1)","414763","BMS1P18",17873
+"ARmo_0M","chr15",83117039,83117119,"Intron (uc002bhl.2/uc002bhl.2, intron 6 of 6)","100505503",NA,92089,"Intron (uc002bhl.2/uc002bhl.2, intron 6 of 6)","727751","LOC727751",65854
+"ARmo_0M","chr16",33161375,33161464,"Intron (uc021thc.2/uc021thc.2, intron 8 of 8)","390705","LOC390705",137238,"Intron (uc021thc.2/uc021thc.2, intron 8 of 8)","24150","TP53TG3",-44121
+"ARmo_0M","chr17",44241045,44241098,"Intron (uc002ikc.3/284058, intron 2 of 14)","7473","WNT3",655028,"Intron (uc002ikc.3/284058, intron 2 of 14)","284058","KANSL1",61642
+"ARmo_0M","chr22",16105652,16105721,"Distal Intergenic","23784","POTEH",182216,"Distal Intergenic","414763","BMS1P18",-56345
+"ARmo_0M","chr22",16146038,16146108,"Distal Intergenic","23784","POTEH",141829,"Distal Intergenic","414763","BMS1P18",-15958
+"ARmo_0M","chr6",32700790,32700878,"Distal Intergenic","3117","HLA-DQA1",95607,"Distal Intergenic","3118","HLA-DQA2",-8285
+"ARmo_0M","chr8",7896225,7896307,"Distal Intergenic","100302186","MIR548I3",50304,"Distal Intergenic","641517","DEFB109B",-41182
+"ARmo_0M","chr9",43089023,43089110,"Distal Intergenic","642929","LOC642929",56374,"Distal Intergenic","441425","ANKRD20A3P",44434
+"ARmo_0M","chrY",887860,887931,"Distal Intergenic","100132596","XGY2",-1732406,"Distal Intergenic","6473","SHOX",352781
+"ARmo_1nM","chr11",89652410,89652774,"Intron (uc009yvu.3/729384, intron 1 of 6)","642446","TRIM64B",-43225,"Promoter (<=1kb)","729384","TRIM49D2",802
+"ARmo_1nM","chr16",32781657,32782126,"Exon (uc010vfy.1/uc010vfy.1, exon 5 of 5)","386757","SLC6A10P",114337,"Exon (uc010vfy.1/uc010vfy.1, exon 5 of 5)","729355","TP53TG3B",-94209
+"ARmo_1nM","chr14",19839559,19840132,"Distal Intergenic","101101776","BMS1P17",-158543,"Distal Intergenic","414763","BMS1P18",-54237
+"ARmo_1nM","chrY",2546723,2547037,"Distal Intergenic","100132596","XGY2",-73300,"Distal Intergenic","4267","CD99",-12191
+"ARmo_1nM","chr22",24280968,24281398,"Distal Intergenic","100037417","DDTL",-27628,"Distal Intergenic","2953","GSTT2",21995
+"ARmo_1nM","chr6",32932779,32933227,"Distal Intergenic","3117","HLA-DQA1",327596,"Distal Intergenic","6046","BRD2",-3210
+"ARmo_1nM","chr4",69885996,69886474,"5' UTR","7364","UGT2B7",-75719,"Promoter (<=1kb)","7365","UGT2B10",0
+"ARmo_1nM","chr15",32548735,32549078,"Intron (uc001zfv.1/uc001zfv.1, intron 2 of 10)","728047","GOLGA8O",198757,"Intron (uc001zfv.1/uc001zfv.1, intron 2 of 10)","89838","ULK4P1",178172
+"ARmo_1nM","chr10",48234887,48235262,"Exon (uc001jet.3/642517, exon 15 of 16)","1517","CTSLP2",78944,"Exon (uc001jet.3/642517, exon 15 of 16)","642517","AGAP9",49008
+"ARmo_1nM","chr11",89658072,89658389,"Intron (uc009yvv.3/729384, intron 1 of 6)","120146","TRIM64",-43283,"Promoter (<=1kb)","729384","TRIM49D2",840
+"ARmo_1nM","chr4",69536309,69536610,"5' UTR","7367","UGT2B17",-102064,"Promoter (<=1kb)","7366","UGT2B15",0
+"ARmo_1nM","chr4",69190600,69190979,"Intron (uc003hdx.3/91746, intron 9 of 16)","132724","TMPRSS11B",-79188,"Intron (uc003hdx.3/91746, intron 9 of 16)","91746","YTHDC1",24845
+"ARmo_1nM","chr2",226726537,226726806,"Distal Intergenic","646736","LOC646736",-280704,"Distal Intergenic","100847035","MIR548AR",98376
+"ARmo_1nM","chr9",42210106,42210286,"Distal Intergenic","654466","FGF7P3",-190522,"Distal Intergenic","441425","ANKRD20A3P",-158017
+"ARmo_1nM","chr14",19869380,19869721,"Intron (uc001vvq.1/uc001vvq.1, intron 4 of 4)","641455","POTEM",150551,"Intron (uc001vvq.1/uc001vvq.1, intron 4 of 4)","414763","BMS1P18",-24648
+"ARmo_1nM","chr15",82791630,82791896,"Intron (uc002bhg.5/80154, intron 1 of 7)","440295","GOLGA6L9",79735,"Intron (uc002bhg.5/80154, intron 1 of 7)","80154","GOLGA2P10",391077
+"ARmo_1nM","chr9",42340406,42340729,"Distal Intergenic","654466","FGF7P3",-320822,"Distal Intergenic","441425","ANKRD20A3P",-27574
+"ARmo_1nM","chr9",65750820,65751121,"Distal Intergenic","401508","FAM74A4",-256434,"Distal Intergenic","727905","SPATA31A5",-241210
+"ARmo_1nM","chrY",24892824,24893018,"Distal Intergenic","9081","PRY",256280,"Distal Intergenic","252949","TTTY17A",-104713
+"ARmo_1nM","chrY",27072554,27072816,"Distal Intergenic","57055","DAZ2",1706973,"Distal Intergenic","57135","DAZ4",-112915
+"ARmo_1nM","chr3",75017858,75018136,"Distal Intergenic","5067","CNTN3",-447515,"Distal Intergenic","100616394","MIR4444-1",-245491
+"ARmo_1nM","chrY",2365996,2366291,"Intron (uc004fps.4/207063, intron 1 of 6)","100132596","XGY2",-254046,"Promoter (2-3kb)","207063","DHRSX",2724
+"ARmo_1nM","chrY",19667952,19668110,"Distal Intergenic","55410",NA,1372004,"Distal Intergenic","401629","FAM224B",23243
+"ARmo_100nM","chr11",89658131,89658375,"Intron (uc009yvv.3/729384, intron 1 of 6)","120146","TRIM64",-43297,"Promoter (<=1kb)","729384","TRIM49D2",899
+"ARmo_100nM","chr15",82779078,82779241,"Intron (uc002bhg.5/80154, intron 1 of 7)","440295","GOLGA6L9",67183,"Intron (uc002bhg.5/80154, intron 1 of 7)","80154","GOLGA2P10",403732
+"ARmo_100nM","chr11",89652408,89652568,"Intron (uc009yvu.3/729384, intron 1 of 6)","642446","TRIM64B",-43223,"Promoter (1-2kb)","729384","TRIM49D2",1008
+"ARmo_100nM","chr9",70502822,70502969,"Distal Intergenic","653427","FOXD4L5",-324007,"Promoter (2-3kb)","445571","ZNG1C",-2759
+"ARmo_100nM","chr6",32932802,32933025,"Distal Intergenic","3117","HLA-DQA1",327619,"Distal Intergenic","6046","BRD2",-3412
+"ARmo_100nM","chr1",144527700,144527847,"Intron (uc010oxn.2/728841, intron 15 of 18)","728875",NA,-5731,"Intron (uc010oxn.2/728841, intron 15 of 18)","728841","NBPF8",380889
+"ARmo_100nM","chr15",82960526,82960704,"Intron (uc002bhl.2/uc002bhl.2, intron 6 of 6)","647042","GOLGA6L10",57494,"Intron (uc002bhl.2/uc002bhl.2, intron 6 of 6)","80154","GOLGA2P10",15776
+"ARmo_100nM","chr10",48234916,48235032,"Intron (uc001jet.3/642517, intron 14 of 15)","1517","CTSLP2",78973,"Intron (uc001jet.3/642517, intron 14 of 15)","642517","AGAP9",49037
+"ARmo_100nM","chr15",32548874,32548968,"Intron (uc001zfv.1/uc001zfv.1, intron 2 of 10)","728047","GOLGA8O",198867,"Intron (uc001zfv.1/uc001zfv.1, intron 2 of 10)","89838","ULK4P1",178282
+"ARmo_100nM","chr16",18175199,18175331,"Distal Intergenic","283820","NOMO2",398103,"Distal Intergenic","100422836","MIR3180-3",320797
+"ARmo_100nM","chr9",70409522,70409633,"Distal Intergenic","653427","FOXD4L5",-230707,"Distal Intergenic","100036519",NA,20098
+"ARmo_100nM","chr1",419723,419850,"Distal Intergenic","729737","LOC729737",-279157,"Distal Intergenic","729759","OR4F29",52064
+"ARmo_100nM","chr15",28762733,28762842,"Distal Intergenic","440248","HERC2P9",-133725,"Distal Intergenic","100132565","GOLGA8F",15301
+"ARmo_100nM","chr17",43700843,43700969,"Intron (uc010dan.3/401884, intron 2 of 3)","9020","MAP3K14",-306429,"Intron (uc010dan.3/401884, intron 2 of 3)","401884",NA,3133
+"ARmo_100nM","chr17",44419850,44419976,"Intron (uc002iki.4/51326, intron 3 of 4)","7473","WNT3",476150,"Intron (uc002iki.4/51326, intron 3 of 4)","51326","ARL17A",237112
+"ARmo_100nM","chr2",110601398,110601512,"Intron (uc021vly.1/729540, intron 21 of 23)","100422994","MIR4267",226107,"Intron (uc021vly.1/729540, intron 21 of 23)","729540","RGPD6",51063
+"ARmo_100nM","chr3",74919168,74919277,"Distal Intergenic","5067","CNTN3",-348825,"Distal Intergenic","100616394","MIR4444-1",-344350
+"CBX6_BF","chr2",88300977,88301946,"Distal Intergenic","51315","KRCC1",53302,"Distal Intergenic","400966","RGPD1",-15668
+"CBX6_BF","chr6",28978609,28979556,"Distal Intergenic","257202","GPX6",-495039,"Distal Intergenic","282890","ZNF311",-5516
+"CBX6_BF","chr6",29943911,29946177,"Exon (uc003rth.3/10255, exon 2 of 3)","257202","GPX6",-1460341,"Promoter (1-2kb)","10255","HCG9",1019
+"CBX6_BF","chr6",30095257,30097293,"Distal Intergenic","257202","GPX6",-1611687,"Distal Intergenic","135644","TRIM40",-6592
+"CBX6_BF","chr6",30144522,30145640,"Distal Intergenic","257202","GPX6",-1660952,"Distal Intergenic","89870","TRIM15",13539
+"CBX6_BF","chr6",30433305,30436211,"Distal Intergenic","257202","GPX6",-1949735,"Distal Intergenic","3133","HLA-E",-20972
+"CBX6_BF","chr6",30437631,30439235,"Distal Intergenic","257202","GPX6",-1954061,"Distal Intergenic","3133","HLA-E",-17948
+"CBX6_BF","chr6",30447584,30449083,"Distal Intergenic","257202","GPX6",-1964014,"Distal Intergenic","3133","HLA-E",-8100
+"CBX6_BF","chr6",30449574,30450337,"Distal Intergenic","257202","GPX6",-1966004,"Distal Intergenic","3133","HLA-E",-6846
+"CBX6_BF","chr6",32383087,32384201,"Distal Intergenic","3127","HLA-DRB5",173412,"Distal Intergenic","56244","BTNL2",-8187
+"CBX6_BF","chr6",32887686,32889088,"Distal Intergenic","3117","HLA-DQA1",282503,"Distal Intergenic","3109","HLA-DMB",19759
+"CBX6_BF","chr6",32960933,32961628,"Distal Intergenic","3117","HLA-DQA1",355750,"Distal Intergenic","3111","HLA-DOA",15761
+"CBX6_BF","chr6",33079736,33080640,"5' UTR","578","BAK1",467430,"Promoter (<=1kb)","3116","HLA-DPB2",0
+"CBX7_BF","chr1",16861217,16862136,"Exon (uc021ogr.1/uc021ogr.1, exon 1 of 2)","114819","CROCCP3",-42021,"Exon (uc021ogr.1/uc021ogr.1, exon 1 of 2)","100500876","MIR3675",-13273
+"CBX7_BF","chr17",43507484,43508466,"5' UTR","9020","MAP3K14",-113070,"Promoter (2-3kb)","201176","ARHGAP27",2646
+"CBX7_BF","chr17",44349989,44352476,"Distal Intergenic","7473","WNT3",543650,"Distal Intergenic","9884","LRRC37A",-20021
+"CBX7_BF","chr6",28793493,28794136,"Distal Intergenic","257202","GPX6",-309923,"Distal Intergenic","401242","LINC01623",37318
+"CBX7_BF","chr6",29621025,29621818,"Distal Intergenic","257202","GPX6",-1137455,"Promoter (2-3kb)","4340","MOG",-2940
+"CBX7_BF","chr6",29817070,29818231,"Intron (uc021ytv.1/3136, intron 2 of 3)","257202","GPX6",-1333500,"Intron (uc021ytv.1/3136, intron 2 of 3)","3136","HLA-H",21457
+"CBX7_BF","chr6",30066891,30070077,"Distal Intergenic","257202","GPX6",-1583321,"Distal Intergenic","11074","TRIM31",10790
+"CBX7_BF","chr6",30095036,30097402,"Exon (uc003npj.3/uc003npj.3, exon 1 of 1)","257202","GPX6",-1611466,"Exon (uc003npj.3/uc003npj.3, exon 1 of 1)","135644","TRIM40",-6483
+"CBX7_BF","chr6",30325628,30327130,"Distal Intergenic","257202","GPX6",-1842058,"Distal Intergenic","79897","RPP21",12722
+"CBX7_BF","chr6",30418237,30419277,"Distal Intergenic","257202","GPX6",-1934667,"Distal Intergenic","3133","HLA-E",-37906
+"CBX7_BF","chr6",30430601,30432023,"Distal Intergenic","257202","GPX6",-1947031,"Distal Intergenic","3133","HLA-E",-25160
+"CBX7_BF","chr6",30433241,30436128,"Distal Intergenic","257202","GPX6",-1949671,"Distal Intergenic","3133","HLA-E",-21055
+"CBX7_BF","chr6",30436832,30439239,"Distal Intergenic","257202","GPX6",-1953262,"Distal Intergenic","3133","HLA-E",-17944
+"CBX7_BF","chr6",30446223,30447001,"Distal Intergenic","257202","GPX6",-1962653,"Distal Intergenic","3133","HLA-E",-10182
+"CBX7_BF","chr6",30447181,30449384,"Distal Intergenic","257202","GPX6",-1963611,"Distal Intergenic","3133","HLA-E",-7799
+"CBX7_BF","chr6",31333995,31335249,"Distal Intergenic","3127","HLA-DRB5",1222364,"Distal Intergenic","3106","HLA-B",-9006
+"CBX7_BF","chr6",32382978,32384366,"Distal Intergenic","3127","HLA-DRB5",173247,"Distal Intergenic","56244","BTNL2",-8078
+"CBX7_BF","chr6",32772410,32773024,"Distal Intergenic","3117","HLA-DQA1",167227,"Distal Intergenic","3112","HLA-DOB",11801
+"CBX7_BF","chr6",32843943,32845406,"Distal Intergenic","3117","HLA-DQA1",238760,"Distal Intergenic","100294145","LOC100294145",-16547
+"CBX7_BF","chr6",32887429,32889143,"Distal Intergenic","3117","HLA-DQA1",282246,"Distal Intergenic","3109","HLA-DMB",19704
+"CBX7_BF","chr6",32960242,32961792,"Distal Intergenic","3117","HLA-DQA1",355059,"Distal Intergenic","3111","HLA-DOA",15597
+"CBX7_BF","chr9",70402851,70403335,"Distal Intergenic","653427","FOXD4L5",-224036,"Distal Intergenic","100036519",NA,26396

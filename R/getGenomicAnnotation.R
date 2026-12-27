@@ -9,6 +9,10 @@ updateGenomicAnnotation <- function(peaks, genomicRegion, type,
             anno[["annotationFeatureId"]][hitIndex] <- hits$featureId
         if (!is.null(hits$featureGene))
             anno[["annotationFeatureGene"]][hitIndex] <- hits$featureGene
+        if (!is.null(hits$featureChr))
+            anno[["annotationFeatureChr"]][hitIndex] <- hits$featureChr
+        if (!is.null(hits$featureStrand))
+            anno[["annotationFeatureStrand"]][hitIndex] <- hits$featureStrand
         anno[["detailGenomicAnnotation"]][hitIndex, type] <- TRUE
     }
     return(anno)
@@ -115,6 +119,8 @@ getGenomicAnnotation <- function(peaks,
     annotation <- rep(NA, length(distance))
     annotationFeatureId <- rep(NA_character_, length(distance))
     annotationFeatureGene <- rep(NA_character_, length(distance))
+    annotationFeatureChr <- rep(NA_character_, length(distance))
+    annotationFeatureStrand <- rep(NA_character_, length(distance))
 
     flag <- rep(FALSE, length(distance))
     detailGenomicAnnotation <- data.frame(
@@ -131,6 +137,8 @@ getGenomicAnnotation <- function(peaks,
     anno <- list(annotation=annotation,
                  annotationFeatureId=annotationFeatureId,
                  annotationFeatureGene=annotationFeatureGene,
+                 annotationFeatureChr=annotationFeatureChr,
+                 annotationFeatureStrand=annotationFeatureStrand,
                  detailGenomicAnnotation=detailGenomicAnnotation)
 
     genomicAnnotationPriority <- rev(genomicAnnotationPriority)
@@ -192,6 +200,8 @@ getGenomicAnnotation <- function(peaks,
             ## be discarded at the end of this loop (issue #252).
             anno[["annotationFeatureId"]][tssIndex] <- NA_character_
             anno[["annotationFeatureGene"]][tssIndex] <- NA_character_
+            anno[["annotationFeatureChr"]][tssIndex] <- NA_character_
+            anno[["annotationFeatureStrand"]][tssIndex] <- NA_character_
             anno$detailGenomicAnnotation[tssIndex, "Promoter"] <- TRUE
 
             pm <- max(abs(tssRegion))
@@ -221,6 +231,8 @@ getGenomicAnnotation <- function(peaks,
     annotation <- anno[["annotation"]]
     annotationFeatureId <- anno[["annotationFeatureId"]]
     annotationFeatureGene <- anno[["annotationFeatureGene"]]
+    annotationFeatureChr <- anno[["annotationFeatureChr"]]
+    annotationFeatureStrand <- anno[["annotationFeatureStrand"]]
     detailGenomicAnnotation <- anno[["detailGenomicAnnotation"]]
     genicIndex <- which(apply(detailGenomicAnnotation[, c("Exon", "Intron")], 1, any))
     detailGenomicAnnotation[-genicIndex, "Intergenic"] <- TRUE
@@ -306,6 +318,8 @@ getGenomicAnnotation <- function(peaks,
     return(list(annotation=annotation,
                 annotationFeatureId=annotationFeatureId,
                 annotationFeatureGene=annotationFeatureGene,
+                annotationFeatureChr=annotationFeatureChr,
+                annotationFeatureStrand=annotationFeatureStrand,
                 detailGenomicAnnotation=detailGenomicAnnotation))
 }
 
@@ -387,6 +401,8 @@ getGenomicAnnotation.internal <- function(peaks, genomicRegion, type, sameStrand
     }
     res <- list(queryIndex=queryIndex, annotation=anno, gene=geneID,
                 featureId=featureId[subjectIndex],
-                featureGene=featureGene[subjectIndex])
+                featureGene=featureGene[subjectIndex],
+                featureChr=as.character(seqnames(hits)),
+                featureStrand=as.character(strand(hits)))
     return(res)
 }

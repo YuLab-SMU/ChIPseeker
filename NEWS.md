@@ -1,3 +1,19 @@
+# ChIPseeker 1.51.0
+
++ `annotatePeak(..., level = "gene")` and `getGene(..., by = "gene")` no longer
+  silently drop multi-locus `TxDb` genes that span multiple chromosomes/alt-scaffolds
+  (e.g. *PRAME* on `chr22` and `chr22_KI270875v1_alt`, or `chrX`/`chrY`
+  pseudoautosomal genes) or both strands of the same chromosome (issue #271).
+  Per-locus gene ranges are retained via `genes(TxDb, single.strand.genes.only = FALSE)`,
+  and `.alignAnnotationFeature()` aligns exon/intron/UTR hits by `(gene_id, seqnames, strand)`
+  from `getGenomicAnnotation()` so that `annotation`, `geneChr/geneStart/geneEnd/geneStrand`,
+  `geneId`, and `distanceToTSS` stay consistent across scaffolds and strands.
++ `.ChIPseekerEnv()` now tracks the SQLite connection pointer, `seqlevels()`,
+  and `isActiveSeq()` of the cached `TxDb`, automatically invalidating the
+  feature cache after in-session `seqlevels(txdb) <- ...`, `seqlevelsStyle(txdb) <- ...`,
+  or `isActiveSeq(txdb) <- ...` updates and preventing cache collisions between
+  distinct in-memory `TxDb` objects (issue #271). (2026-12-27, Sun)
+
 # ChIPseeker 1.50.0
 
 + Bioconductor RELEASE_3_24 (2026-11-25, Wed)

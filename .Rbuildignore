@@ -12,3 +12,4 @@ mkdocs
 ^CONDUCT\.md$
 ^\.reasonix$
 ISSUE_AUDIT_SUMMARY.md
+^\.dev$

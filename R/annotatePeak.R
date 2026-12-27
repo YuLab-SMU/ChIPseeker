@@ -213,9 +213,9 @@ annotatePeak <- function(peak,
         TxDb <- loadTxDb(TxDb)
 
         if (level=="transcript") {
-            features <- getGene(TxDb, by="transcript")
+            features <- getGene(TxDb, by="transcript", verbose=verbose)
         } else {
-            features <- getGene(TxDb, by="gene")
+            features <- getGene(TxDb, by="gene", verbose=verbose)
         }
     }
     ## An empty input returns an empty annotation. The nearest feature lookup
@@ -308,12 +308,18 @@ annotatePeak <- function(peak,
         if (level == "transcript") {
             aligned <- .alignTranscriptAnnotation(
                 peak.gr, features, idx.dist$index, distance,
-                anno[["annotationFeatureId"]]
+                anno[["annotationFeatureId"]],
+                annotationFeatureChr = anno[["annotationFeatureChr"]],
+                annotationFeatureStrand = anno[["annotationFeatureStrand"]],
+                sameStrand = sameStrand
             )
         } else if (level == "gene") {
             aligned <- .alignAnnotationFeature(
                 peak.gr, features, idx.dist$index, distance,
-                anno[["annotationFeatureGene"]], idColumn = "gene_id"
+                anno[["annotationFeatureGene"]], idColumn = "gene_id",
+                annotationFeatureChr = anno[["annotationFeatureChr"]],
+                annotationFeatureStrand = anno[["annotationFeatureStrand"]],
+                sameStrand = sameStrand
             )
         } else {
             aligned <- NULL
