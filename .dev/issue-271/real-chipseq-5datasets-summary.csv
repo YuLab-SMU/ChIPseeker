@@ -1,0 +1,6 @@
+"dataset","total_peaks","unchanged_single_locus_peaks","unchanged_pct","rescued_multilocus_peaks","chimeric_exon_intron_before","chimeric_exon_intron_after","median_abs_dist_rescued_before","median_abs_dist_rescued_after"
+"ARmo_0M",812,793,97.66,19,4,0,123040,44121
+"ARmo_1nM",2296,2273,99,23,6,0,158543,27574
+"ARmo_100nM",1359,1342,98.75,17,8,0,226107,49037
+"CBX6_BF",1331,1318,99.02,13,1,0,1460341,8187
+"CBX7_BF",1663,1641,98.68,22,1,0,1179909.5,14435

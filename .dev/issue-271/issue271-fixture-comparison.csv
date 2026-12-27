@@ -1,0 +1,5 @@
+"case","locus","before_annotation","before_geneId","before_SYMBOL","before_distanceToTSS","after_annotation","after_geneChr","after_geneId","after_SYMBOL","after_distanceToTSS"
+"Issue #271 PRAME Promoter (chr22)","chr22:22558895-22559507","5' UTR","25812","POM121L1P",84966,"Promoter (<=1kb)","chr22","23532","PRAME",0
+"PRAME Alt-Scaffold Exon (chr22_KI270875v1_alt)","chr22_KI270875v1_alt:183358-183657","<DROPPED PEAK: 0 genes left on contig>",NA,NA,NA,"3' UTR","chr22_KI270875v1_alt","23532","PRAME",11361
+"PAR Gene SHOX Promoter (chrX, dropped even on canonical TxDb)","chrX:624244-624444","5' UTR","124900597","LOC124900597",-771983,"Promoter (<=1kb)","chrX","6473","SHOX",0
+"MHC Gene HLA-DRB1 Promoter (chr6)","chr6:32589748-32589948","5' UTR","3128","HLA-DRB6",-29726,"Promoter (<=1kb)","chr6","3123","HLA-DRB1",0

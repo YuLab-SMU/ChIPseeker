@@ -32,15 +32,38 @@
 #' @importFrom yulab.utils rm_cache_item
 #' @importFrom yulab.utils initial_cache_item
 #' @importFrom S4Vectors metadata
+.txdb_cache_signature <- function(TxDb) {
+    md <- tryCatch(unlist(metadata(TxDb)), error = function(e) NULL)
+    if (!is.null(md)) {
+        md <- md[!is.na(md)]
+    }
+    list(
+        class = class(TxDb),
+        conn = tryCatch(AnnotationDbi::dbconn(TxDb), error = function(e) NULL),
+        dbfile = tryCatch(AnnotationDbi::dbfile(TxDb), error = function(e) NULL),
+        seqlevels = tryCatch(
+            as.character(GenomeInfoDb::seqlevels(TxDb)),
+            error = function(e) NULL
+        ),
+        active_seq = if (inherits(TxDb, "TxDb")) {
+            tryCatch(GenomicFeatures::isActiveSeq(TxDb), error = function(e) NULL)
+        } else {
+            NULL
+        },
+        metadata = md
+    )
+}
+
 .ChIPseekerEnv <- function(TxDb, item = "ChIPseekerEnv", force = FALSE) {
 
     # get cache item
     # it will create a list if there is no a cache item
     cache_item <- get_cache_item(item)
+    cur_sig <- .txdb_cache_signature(TxDb)
 
     # if there is no TXDB cached, write in cache
     if (is.null(cache_item$TXDB)) {
-        update_cache_item(item = item, list(TXDB = TxDb))
+        update_cache_item(item = item, list(TXDB = TxDb, TXDB_SIG = cur_sig))
         cat(">> Using Genome:", get_env_genome(),"...\n")
         return(invisible(NULL))
     }
@@ -50,24 +73,21 @@
         cat(">> Force to update txdb in cache...\n")
         rm_cache_item(item)
         initial_cache_item(item)
-        update_cache_item(item, list(TXDB = TxDb))
+        update_cache_item(item, list(TXDB = TxDb, TXDB_SIG = cur_sig))
         cat(">> Using Genome:", get_env_genome(),"...\n")
+        return(invisible(NULL))
     }
 
     # if exist TXDB
     TXDB <- cache_item$TXDB
-    m1 <- tryCatch(unlist(metadata(TXDB)), error = function(e) NULL)
-    m2 <- tryCatch(unlist(metadata(TxDb)),  error = function(e) NULL)
-    if (!is.null(m1)) m1 <- m1[!is.na(m1)]
-    if (!is.null(m2)) m2 <- m2[!is.na(m2)]
+    sig_changed <- !identical(cache_item$TXDB_SIG, cur_sig)
+    non_db_changed <- is.null(cur_sig$conn) && is.character(all.equal(TXDB, TxDb))
 
-    txdb_flag <- is.character(all.equal(TXDB, TxDb))
-
-    if (is.null(m1) || is.null(m2) || length(m1) != length(m2) || any(m1 != m2) || txdb_flag) {
+    if (is.null(cur_sig$metadata) || sig_changed || non_db_changed) {
         cat(">> Update txdb in cache...\n")
         rm_cache_item(item)
         initial_cache_item(item)
-        update_cache_item(item, list(TXDB = TxDb))
+        update_cache_item(item, list(TXDB = TxDb, TXDB_SIG = cur_sig))
     }
 
     cat(">> Using Genome:", get_env_genome(),"...\n")
@@ -412,7 +432,7 @@ TXID2TXEG <- function(txid) {
     if(is.null(txid2geneid)){
         txdb <- get_cache_element(item = ChIPseekerCache, elements = "TXDB")
         txidinfo <- transcripts(txdb, columns=c("tx_id", "tx_name", "gene_id"))
-        idx <- which(sapply(txidinfo$gene_id, length) == 0)
+        idx <- which(lengths(txidinfo$gene_id) == 0L)
         txidinfo[idx,]$gene_id <- txidinfo[idx,]$tx_name
         txid2geneid <- paste(mcols(txidinfo)[["tx_name"]],
                              mcols(txidinfo)[["gene_id"]],
@@ -458,7 +478,7 @@ TXID2EGID <- function(txid) {
     if(is.null(txid2geneid)){
         txdb <- get_cache_element(item = ChIPseekerCache, elements = "TXDB")
         txidinfo <- transcripts(txdb, columns=c("tx_id", "tx_name", "gene_id"))
-        idx <- which(sapply(txidinfo$gene_id, length) == 0)
+        idx <- which(lengths(txidinfo$gene_id) == 0L)
         txidinfo[idx,]$gene_id <- txidinfo[idx,]$tx_name
         txid2geneid <- as.character(mcols(txidinfo)[["gene_id"]])
 
@@ -703,7 +723,7 @@ loadTxDb <- function(TxDb) {
 ##' @importFrom yulab.utils get_cache_element
 ##' @importFrom yulab.utils update_cache_item
 ##' @noRd
-getGene <- function(TxDb, by="gene") {
+getGene <- function(TxDb, by="gene", verbose=FALSE) {
     .ChIPseekerEnv(TxDb, item = ChIPseekerCache)
     # ChIPseekerEnv <- get("ChIPseekerEnv", envir=.GlobalEnv)
 
@@ -714,7 +734,27 @@ getGene <- function(TxDb, by="gene") {
         features <- get_cache_element(item = ChIPseekerCache, elements = "Genes")
 
         if(is.null(features)){
-            features <- suppressMessages(genes(TxDb))
+            if (inherits(TxDb, "TxDb")) {
+                grl <- suppressMessages(
+                    genes(TxDb, single.strand.genes.only = FALSE)
+                )
+                lens <- S4Vectors::elementNROWS(grl)
+                n_multi <- sum(lens > 1L)
+                if (isTRUE(verbose) && n_multi > 0L) {
+                    cat(sprintf(
+                        ">> %d genes span multiple chromosomes/scaffolds or both strands; retaining per-locus ranges...\n",
+                        n_multi
+                    ))
+                }
+                gene_ids <- as.character(rep(names(grl), lens))
+                features <- unlist(grl, use.names = FALSE)
+                S4Vectors::mcols(features) <- S4Vectors::DataFrame(
+                    gene_id = gene_ids
+                )
+                names(features) <- gene_ids
+            } else {
+                features <- suppressMessages(genes(TxDb))
+            }
             update_cache_item(item = ChIPseekerCache, list("Genes" = features))
         }
 
